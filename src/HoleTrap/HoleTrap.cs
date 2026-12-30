@@ -102,7 +102,7 @@ namespace SlipSkidHoleTrap
             description.movementType = ObstacleMovementType.Free;
             description.rotationType = ObstacleRotationType.Free;
             description.type = ObstacleType.Prop;
-            description.rarity = ObstacleDescription.ObstacleRarity.Common;
+            description.rarity = ObstacleDescription.ObstacleRarity.Uncommon; // weight 60
             description.maxQuantity = -1;
             description.generationContexts = null;
             description.enableShadowProjection = false;
