@@ -30,9 +30,6 @@ namespace SlipSkidHoleTrap
         /// <summary>The hole's mesh, shared by every copy of the trap.</summary>
         public static Mesh Shape { get; private set; }
 
-        /// <summary>The giant affix's index, or -1.</summary>
-        public static int GiantAffix { get; private set; } = -1;
-
         private static GameObject _holder;
         private static bool _failed;
 
@@ -115,7 +112,6 @@ namespace SlipSkidHoleTrap
             var giant = ObstacleAffixManager.instance.allowedObstacleAffixDescriptions
                 .FirstOrDefault(a => a && a.callbacks is ObstacleAffixGiantCallBacks);
             description.allowedAffixes = giant ? new[] { giant } : new ObstacleAffixDescription[0];
-            GiantAffix = giant ? ObstacleAffixManager.GetAffixIndex(giant) : -1;
 
             var obstacle = prefab.GetComponent<Obstacle>();
             obstacle.description = description;
@@ -124,7 +120,7 @@ namespace SlipSkidHoleTrap
             AccessTools.Field(typeof(NetworkObject), "GlobalObjectIdHash").SetValue(prefab.GetComponent<NetworkObject>(), PrefabHash);
             network.AddNetworkPrefab(prefab);
             Description = description;
-            Plugin.Log.LogInfo($"Hole trap added (copied from '{source.name}', giant affix {GiantAffix})");
+            Plugin.Log.LogInfo($"Hole trap added (copied from '{source.name}', giant {(giant ? "yes" : "no")})");
         }
 
         // A hole seen at an angle: black with an orange rim.
