@@ -57,4 +57,4 @@ jobs:
           gh release download "$GITHUB_REF_NAME" --dir dist --pattern '*.zip'
           # tcli refuses --package-namespace and --package-version with --file: it reads them from the toml.
           sed -i "s/^namespace = .*/namespace = \"$NAMESPACE\"/; s/^versionNumber = .*/versionNumber = \"$GITHUB_REF_NAME\"/" thunderstore.toml
-          tcli publish --file "dist/TrackHoles-$GITHUB_REF_NAME.zip" --token "$TOKEN"
+          tcli publish --file "dist/HoleTrap-$GITHUB_REF_NAME.zip" --token "$TOKEN"

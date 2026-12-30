@@ -1,5 +1,5 @@
 using System;
-using TrackHoles;
+using SlipSkidHoleTrap;
 
 // Cut the square [0.25,0.5]x[0.25,0.5] (4 planes) out of the triangle (0,0) (2,0) (0,2): area 2 - 0.0625 is left.
 (float x, float y)[] tri = { (0, 0), (2, 0), (0, 2) };

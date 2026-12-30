@@ -22,13 +22,13 @@
   <!-- BepInPlugin needs a constant: generate it from $(Version). -->
   <Target Name="VersionConstant" BeforeTargets="CoreCompile">
     <WriteLinesToFile File="$(IntermediateOutputPath)BuildInfo.g.cs" Overwrite="true" WriteOnlyWhenDifferent="true"
-                      Lines="namespace TrackHoles { internal static class BuildInfo { public const string Version = &quot;$(Version)&quot;%3B } }" />
+                      Lines="namespace SlipSkidHoleTrap { internal static class BuildInfo { public const string Version = &quot;$(Version)&quot;%3B } }" />
     <ItemGroup>
       <Compile Include="$(IntermediateOutputPath)BuildInfo.g.cs" />
     </ItemGroup>
   </Target>
 
   <Target Name="DeployToProfile" AfterTargets="Build">
-    <Copy SourceFiles="$(OutDir)TrackHoles.dll;$(OutDir)TrackHoles.pdb" DestinationFolder="$(ProfileDir)\BepInEx\plugins\TrackHoles\" />
+    <Copy SourceFiles="$(OutDir)HoleTrap.dll;$(OutDir)HoleTrap.pdb" DestinationFolder="$(ProfileDir)\BepInEx\plugins\HoleTrap\" />
   </Target>
 </Project>

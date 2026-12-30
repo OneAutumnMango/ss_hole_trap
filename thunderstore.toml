@@ -4,7 +4,7 @@ schemaVersion = "0.0.1"
 
 [package]
 namespace = "SetByTHUNDERSTORE_NAMESPACE"
-name = "TrackHoles"
+name = "HoleTrap"
 versionNumber = "0.0.0"
 description = "Holes in the track for Slip & Skid"
 websiteUrl = "https://github.com/OneAutumnMango/ss_hole_trap"

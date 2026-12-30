@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TrackHoles
+namespace SlipSkidHoleTrap
 {
     /// <summary>
     /// Removes a convex solid from a triangle. The solid is a set of planes; a point is inside when its signed

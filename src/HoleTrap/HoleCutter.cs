@@ -9,7 +9,7 @@ using UnityEngine;
 using World;
 using UObject = UnityEngine.Object;
 
-namespace TrackHoles
+namespace SlipSkidHoleTrap
 {
     /// <summary>
     /// Keeps the road matching the placed holes. When a hole is placed, moved or removed, every cut is undone and

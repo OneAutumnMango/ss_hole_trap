@@ -9,7 +9,7 @@ using Unity.Netcode;
 using UnityEngine;
 using Utils;
 
-namespace TrackHoles
+namespace SlipSkidHoleTrap
 {
     /// <summary>
     /// The hole as a trap of the game: a clone of a plain static trap with its body replaced by an open cylinder.
@@ -66,11 +66,11 @@ namespace TrackHoles
             if (!source) throw new InvalidOperationException("no plain static trap to copy");
 
             // Inactive holder: nothing on the template wakes. Instances of it have no parent, so they do.
-            _holder = new GameObject("TrackHolesTemplates");
+            _holder = new GameObject("HoleTrapTemplates");
             UnityEngine.Object.DontDestroyOnLoad(_holder);
             _holder.SetActive(false);
             var prefab = UnityEngine.Object.Instantiate(source.prefab.gameObject, _holder.transform);
-            prefab.name = "TrackHole";
+            prefab.name = "HoleTrap";
             var t = prefab.transform;
             t.localPosition = Vector3.zero;
             t.localRotation = Quaternion.identity;
@@ -80,7 +80,7 @@ namespace TrackHoles
             // See-through, like a piece being placed. The game's preview materials are overlays for surfaces
             // that are already drawn and barely show on a shape of its own.
             var shader = Shader.Find("Sprites/Default");
-            var material = shader ? new Material(shader) { name = "TrackHolePreview", renderQueue = 3100 }
+            var material = shader ? new Material(shader) { name = "HoleTrapPreview", renderQueue = 3100 }
                 : new Material(renderer.sharedMaterials[0]);
             material.color = new Color(0.25f, 0.75f, 1f, 0.12f); // several faces overlap
             Look = material;
@@ -97,7 +97,7 @@ namespace TrackHoles
             shape.AddComponent<BoxCollider>(); // sized from the mesh; lets the game grab and delete the trap
 
             var description = UnityEngine.Object.Instantiate(source);
-            description.name = "TrackHole";
+            description.name = "HoleTrap";
             description.id = new SerializableGuid(Guid.Parse("7c0e5a52-1f7b-4a0e-9b1c-2d5a8f3e6b41"));
             description.movementType = ObstacleMovementType.Free;
             description.rotationType = ObstacleRotationType.Free;
@@ -136,7 +136,7 @@ namespace TrackHoles
                     pixels[y * size + x] = d < 0.72f ? new Color32(10, 10, 14, 255)
                         : d < 1f ? new Color32(255, 140, 20, 255) : new Color32(0, 0, 0, 0);
                 }
-            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { name = "TrackHoleThumbnail" };
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { name = "HoleTrapThumbnail" };
             texture.SetPixels32(pixels);
             texture.Apply();
             return texture;
@@ -160,7 +160,7 @@ namespace TrackHoles
                 triangles.AddRange(new[] { a, a + 1, a + 2, a + 2, a + 1, a + 3 });
                 triangles.AddRange(new[] { a, a + 2, a + 1, a + 2, a + 3, a + 1 });
             }
-            var mesh = new Mesh { name = "TrackHoleTube" };
+            var mesh = new Mesh { name = "HoleTrapTube" };
             mesh.SetVertices(vertices);
             mesh.SetColors(vertices.Select(_ => Color.white).ToList());
             mesh.SetTriangles(triangles, 0);

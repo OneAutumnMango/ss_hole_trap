@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace TrackHoles
+namespace SlipSkidHoleTrap
 {
     /// <summary>
     /// Planes (xyz = outward normal, w = offset) in the hole's own space, where the cylinder has radius 1 and runs

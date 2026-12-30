@@ -10,12 +10,12 @@ using Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace TrackHoles
+namespace SlipSkidHoleTrap
 {
     /// <summary>
     /// Adds the Hole trap. For testing alone, F9 puts one in your hand and F10 a giant one.
     /// </summary>
-    [BepInPlugin("slipskid.trackholes", "TrackHoles", BuildInfo.Version)]
+    [BepInPlugin("slipskid.holetrap", "HoleTrap", BuildInfo.Version)]
     public class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;
@@ -26,8 +26,8 @@ namespace TrackHoles
         private void Awake()
         {
             Log = Logger;
-            new Harmony("slipskid.trackholes").PatchAll(typeof(Plugin).Assembly);
-            Log.LogInfo("TrackHoles loaded");
+            new Harmony("slipskid.holetrap").PatchAll(typeof(Plugin).Assembly);
+            Log.LogInfo("HoleTrap loaded");
         }
 
         private void Update()
