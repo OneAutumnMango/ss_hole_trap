@@ -1,0 +1,18 @@
+# Used only by the release workflow's Thunderstore job; the zip itself comes from build/package.ps1.
+[config]
+schemaVersion = "0.0.1"
+
+[package]
+namespace = "SetByTHUNDERSTORE_NAMESPACE"
+name = "TrackHoles"
+versionNumber = "0.0.0"
+description = "Holes in the track for Slip & Skid"
+websiteUrl = "https://github.com/OneAutumnMango/track_holes"
+containsNsfwContent = false
+
+[publish]
+repository = "https://thunderstore.io"
+communities = [ "slip-skid" ]
+
+[publish.categories]
+slip-skid = [ "mods" ]
