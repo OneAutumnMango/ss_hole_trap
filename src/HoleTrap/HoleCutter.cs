@@ -1,8 +1,6 @@
 using HarmonyLib;
 using System;
-using HarmonyLib;
 using System.Collections.Generic;
-using HarmonyLib;
 using System.Linq;
 using Obstacles;
 using UnityEngine;
@@ -29,6 +27,10 @@ namespace SlipSkidHoleTrap
         private static readonly AccessTools.FieldRef<Obstacle, float> LastDeleteRequest =
             AccessTools.FieldRefAccess<Obstacle, float>("_lastInvalidPlacementRequest");
 
+        // MapMaker's editor has no real traps, only copies of their meshes: the placed pieces and the one in hand.
+        private static MeshFilter[] _editorShapes = new MeshFilter[0];
+        private static float _nextScan;
+
         public static void Tick()
         {
             // A surface swap changes the tile's own renderer: keep the copies looking the same.
@@ -48,13 +50,37 @@ namespace SlipSkidHoleTrap
                 else if (LastDeleteRequest(obstacle) + 0.25f > Time.time)
                     Draw(obstacle, ObstacleManager.instance.invalidPlacementMaterial);
                 if (placed)
-                    holes.Add(obstacle.transform.localToWorldMatrix *
-                              Matrix4x4.Scale(new Vector3(HoleTrap.Radius, HoleTrap.HalfLength, HoleTrap.Radius)));
+                    holes.Add(HoleMatrix(obstacle.transform));
+            }
+
+            if (Time.unscaledTime >= _nextScan)
+            {
+                _nextScan = Time.unscaledTime + 0.25f;
+                _editorShapes = UObject.FindObjectsOfType<MeshFilter>()
+                    .Where(f => f.sharedMesh == HoleTrap.Shape && !f.GetComponentInParent<Obstacle>()).ToArray();
+            }
+            bool editing = false;
+            foreach (var shape in _editorShapes)
+            {
+                if (!shape || !shape.gameObject.activeInHierarchy) continue;
+                var parent = shape.transform.parent;
+                // The game's preview material on the one in hand barely shows on this shape.
+                if (parent && parent.name == "MapMakerGhost")
+                    Graphics.RenderMesh(new RenderParams(HoleTrap.Look), shape.sharedMesh, 0, shape.transform.localToWorldMatrix);
+                else
+                {
+                    editing = true;
+                    holes.Add(HoleMatrix(shape.transform));
+                }
             }
 
             var tiles = holes.Count > 0 ? UObject.FindObjectsOfType<LevelTileObject>() : null;
             // The tile count changes when another level or map is built.
             string wanted = holes.Count == 0 ? "" : tiles.Length + ";" + string.Join(";", holes.Select(h => h.ToString("F2")));
+            // In the editor the road itself gets moved: cut again when it does. Not in a race, where a moving tile
+            // would keep the cut from ever settling.
+            if (editing)
+                wanted += ";" + tiles.Sum(t => (long)(t.GetInstanceID() ^ t.transform.localToWorldMatrix.GetHashCode()));
             // A placed trap grows from flat over a few frames: cut once it stops changing.
             bool settled = wanted == _seen;
             _seen = wanted;
@@ -75,6 +101,9 @@ namespace SlipSkidHoleTrap
                 Plugin.Log.LogInfo($"Hole at {hole.MultiplyPoint3x4(Vector3.zero)}: {cut} tiles cut");
             }
         }
+
+        private static Matrix4x4 HoleMatrix(Transform t) =>
+            t.localToWorldMatrix * Matrix4x4.Scale(new Vector3(HoleTrap.Radius, HoleTrap.HalfLength, HoleTrap.Radius));
 
         // The game moves a held trap to its placement layer: draw it directly as well, so it shows whatever
         // that layer does.

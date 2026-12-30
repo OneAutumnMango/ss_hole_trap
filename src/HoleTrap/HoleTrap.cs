@@ -27,6 +27,9 @@ namespace SlipSkidHoleTrap
         /// <summary>How the hole looks while it is held.</summary>
         public static Material Look { get; private set; }
 
+        /// <summary>The hole's mesh, shared by every copy of the trap.</summary>
+        public static Mesh Shape { get; private set; }
+
         /// <summary>The giant affix's index, or -1.</summary>
         public static int GiantAffix { get; private set; } = -1;
 
@@ -91,7 +94,7 @@ namespace SlipSkidHoleTrap
 
             var shape = new GameObject(Visual) { layer = layer };
             shape.transform.SetParent(t, false);
-            var mesh = Tube(Radius, HalfLength, 32);
+            var mesh = Shape = Tube(Radius, HalfLength, 32);
             shape.AddComponent<MeshFilter>().sharedMesh = mesh;
             shape.AddComponent<MeshRenderer>().sharedMaterials = new[] { material };
             shape.AddComponent<BoxCollider>(); // sized from the mesh; lets the game grab and delete the trap
