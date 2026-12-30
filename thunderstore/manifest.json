@@ -1,7 +1,7 @@
 {
   "name": "TrackHoles",
   "version_number": "0.1.0",
-  "website_url": "https://github.com/OneAutumnMango/track_holes",
+  "website_url": "https://github.com/OneAutumnMango/ss_hole_trap",
   "description": "A Hole trap for Slip & Skid: place it, rotate it, and it cuts through the road.",
   "dependencies": ["SlipSkid_Modding-BepInExPack_SlipSkid-6.0.697"]
 }
